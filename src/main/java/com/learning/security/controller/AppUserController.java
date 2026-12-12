@@ -28,6 +28,7 @@ import com.learning.security.service.AppUserService;
  */
 @RestController
 
+
 /*
  * Defines the common URL prefix for this controller.
  * All endpoint mappings inside this class will start with:
