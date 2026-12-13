@@ -12,6 +12,12 @@ import com.learning.security.entity.AppUser;
 // The repository provides database operations for AppUser.
 import com.learning.security.repository.AppUserRepository;
 
+
+// List represents multiple AppUser objects.
+import java.util.List;
+
+// Optional represents a value that may or may not exist.
+import java.util.Optional;
 /*
  * @Service marks this class as a service-layer component.
  *
@@ -62,4 +68,35 @@ public class AppUserService {
         // JpaRepository's save() method persists the entity.
         return appUserRepository.save(appUser);
     }
+
+    /*
+     * GET ALL USERS
+     *
+     * Retrieves every user record from the database.
+     *
+     * @return List of AppUser objects.
+     */
+    public List<AppUser> getAllUsers() {
+
+        // findAll() retrieves all records from the app_users table.
+        return appUserRepository.findAll();
+    }
+
+    /*
+     * GET USER BY ID
+     *
+     * Retrieves a particular user using their primary key.
+     *
+     * @param userId The ID of the user we want to retrieve.
+     *
+     * @return Optional containing the AppUser if found.
+     *         Otherwise, returns Optional.empty().
+     */
+    public Optional<AppUser> getUser(Long userId) {
+
+        // findById() searches for a record using its primary key.
+        // It returns Optional because the requested user may not exist.
+        return appUserRepository.findById(userId);
+    }
+
 }

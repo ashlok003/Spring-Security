@@ -3,7 +3,10 @@ package com.learning.security.entity;
 
 // Imports all JPA annotations, such as @Entity, @Table,
 // @Id, @GeneratedValue, and @Column.
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 /*
  * AppUser represents a user in our application.
@@ -141,4 +144,18 @@ public class AppUser {
     public void setEmail(String email) {
         this.email = email;
     }
+
+    /*
+     * Stores the encoded password hash.
+     * @JsonIgnore prevents Jackson from exposing the password
+     * in JSON responses.
+     * @Column maps this field to the database column.
+     * @Getter and @Setter are Lombok annotations that generate
+     * the getter and setter methods during compilation.
+     */
+    @JsonIgnore
+    @Column(nullable = true)
+    @Getter
+    @Setter
+    private String password;
 }
