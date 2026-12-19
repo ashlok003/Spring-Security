@@ -29,13 +29,13 @@ By the end of this plan you will be able to:
 
 ### 2.1 Thread vs Process
 
-| Aspect | Process | Thread |
-|--------|---------|--------|
-| Definition | An instance of a program in execution with its own memory space. | A lightweight sub-process; the smallest unit of CPU utilization. |
-| Memory | Separate address space (heavyweight). | Shares the process heap & method area; has its own stack. |
-| Communication | IPC (sockets, pipes, files). | Direct via shared objects (faster). |
-| Context switch | Expensive. | Cheaper. |
-| Java equivalent | JVM process | `java.lang.Thread` or `java.lang.Runnable` task |
+| Aspect          | Process                                                          | Thread                                                           |
+|-----------------|------------------------------------------------------------------|------------------------------------------------------------------|
+| Definition      | An instance of a program in execution with its own memory space. | A lightweight sub-process; the smallest unit of CPU utilization. |
+| Memory          | Separate address space (heavyweight).                            | Shares the process heap & method area; has its own stack.        |
+| Communication   | IPC (sockets, pipes, files).                                     | Direct via shared objects (faster).                              |
+| Context switch  | Expensive.                                                       | Cheaper.                                                         |
+| Java equivalent | JVM process                                                      | `java.lang.Thread` or `java.lang.Runnable` task                  |
 
 ---
 
@@ -90,14 +90,14 @@ executor.shutdown();
 NEW → RUNNABLE → BLOCKED/WAITING/TIMED_WAITING → TERMINATED
 ```
 
-| State | Meaning |
-|-------|---------|
-| `NEW` | Thread created but `start()` not called. |
-| `RUNNABLE` | Executing in JVM (may be waiting for OS CPU). |
-| `BLOCKED` | Waiting to acquire a monitor lock. |
-| `WAITING` | Waiting indefinitely for another thread (`wait()`, `join()` without timeout). |
-| `TIMED_WAITING` | Waiting with a maximum time limit (`sleep()`, `wait(long)`, `join(long)`). |
-| `TERMINATED` | `run()` completed or an exception propagated. |
+| State           | Meaning                                                                       |
+|-----------------|-------------------------------------------------------------------------------|
+| `NEW`           | Thread created but `start()` not called.                                      |
+| `RUNNABLE`      | Executing in JVM (may be waiting for OS CPU).                                 |
+| `BLOCKED`       | Waiting to acquire a monitor lock.                                            |
+| `WAITING`       | Waiting indefinitely for another thread (`wait()`, `join()` without timeout). |
+| `TIMED_WAITING` | Waiting with a maximum time limit (`sleep()`, `wait(long)`, `join(long)`).    |
+| `TERMINATED`    | `run()` completed or an exception propagated.                                 |
 
 ---
 
@@ -230,14 +230,14 @@ private static final ThreadLocal<SimpleDateFormat> sdf =
 
 ### 2.13 Concurrent Collections
 
-| Collection | Use Case |
-|------------|----------|
-| `ConcurrentHashMap` | High-concurrency map; lock-stripping; no locking on reads. |
-| `CopyOnWriteArrayList` | Read-heavy, write-rare list; immutable snapshot on each write. |
-| `CopyOnWriteArraySet` | Set backed by `CopyOnWriteArrayList`. |
-| `BlockingQueue` (`ArrayBlockingQueue`, `LinkedBlockingQueue`, `PriorityBlockingQueue`, `SynchronousQueue`) | Producer-consumer; blocks on full/empty. |
-| `ConcurrentLinkedQueue` | Lock-free non-blocking queue. |
-| `ConcurrentSkipListMap` / `ConcurrentSkipListSet` | Concurrent sorted map/set. |
+| Collection                                                                                                 | Use Case                                                       |
+|------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
+| `ConcurrentHashMap`                                                                                        | High-concurrency map; lock-stripping; no locking on reads.     |
+| `CopyOnWriteArrayList`                                                                                     | Read-heavy, write-rare list; immutable snapshot on each write. |
+| `CopyOnWriteArraySet`                                                                                      | Set backed by `CopyOnWriteArrayList`.                          |
+| `BlockingQueue` (`ArrayBlockingQueue`, `LinkedBlockingQueue`, `PriorityBlockingQueue`, `SynchronousQueue`) | Producer-consumer; blocks on full/empty.                       |
+| `ConcurrentLinkedQueue`                                                                                    | Lock-free non-blocking queue.                                  |
+| `ConcurrentSkipListMap` / `ConcurrentSkipListSet`                                                          | Concurrent sorted map/set.                                     |
 
 
 ---
@@ -274,13 +274,13 @@ ThreadPoolExecutor executor = new ThreadPoolExecutor(
 
 ### 2.15 Synchronizers (`java.util.concurrent`)
 
-| Synchronizer | Purpose |
-|--------------|---------|
+| Synchronizer     | Purpose                                                                       |
+|------------------|-------------------------------------------------------------------------------|
 | `CountDownLatch` | One or more threads wait until a set of operations complete. Cannot be reset. |
-| `CyclicBarrier` | A group of threads wait at a barrier point; can be reused. |
-| `Semaphore` | Limits number of concurrent accesses to a resource (counting). |
-| `Exchanger` | Two threads swap data at a synchronization point. |
-| `Phaser` | More flexible reusable barrier with phase advancement. |
+| `CyclicBarrier`  | A group of threads wait at a barrier point; can be reused.                    |
+| `Semaphore`      | Limits number of concurrent accesses to a resource (counting).                |
+| `Exchanger`      | Two threads swap data at a synchronization point.                             |
+| `Phaser`         | More flexible reusable barrier with phase advancement.                        |
 
 ---
 
@@ -418,12 +418,12 @@ ForkJoinPool.commonPool().invoke(task);
 **A:** Yes. A thread holding a lock can re-enter the same synchronized block/method on the same monitor without blocking.
 
 ### Q11. What is the difference between `wait()` and `sleep()`?
-| | `wait()` | `sleep()` |
-|---|---|---|
-| Class | `Object` | `Thread` |
-| Lock | Releases the lock | Does not release the lock |
-| Must be in sync | Yes | No |
-| Woken by | `notify()`/`notifyAll()` / interrupt / timeout | Timeout / interrupt |
+|                 | `wait()`                                       | `sleep()`                 |
+|-----------------|------------------------------------------------|---------------------------|
+| Class           | `Object`                                       | `Thread`                  |
+| Lock            | Releases the lock                              | Does not release the lock |
+| Must be in sync | Yes                                            | No                        |
+| Woken by        | `notify()`/`notifyAll()` / interrupt / timeout | Timeout / interrupt       |
 
 ### Q12. Why must `wait()`/`notify()` be called from a synchronized block?
 **A:** To ensure the thread owns the monitor before releasing it (`wait`) or before changing state and waking others (`notify`). Otherwise `IllegalMonitorStateException` is thrown.
@@ -489,20 +489,20 @@ ForkJoinPool.commonPool().invoke(task);
 
 ## 5. Quick Reference Cheat Sheet
 
-| Need | Use |
-|------|-----|
-| Run task in new thread | `new Thread(task).start()` |
-| Return value from thread | `Callable` + `FutureTask` / `ExecutorService.submit()` |
-| Run many tasks concurrently | `Executors.newFixedThreadPool(n)` |
-| Delayed/periodic task | `ScheduledExecutorService` |
-| Protect shared mutable state | `synchronized`, `ReentrantLock`, or `Atomic*` |
-| Wait for condition | `wait()` / `notifyAll()` or `Condition` |
-| Coordinate N threads | `CountDownLatch` / `CyclicBarrier` |
-| Limit concurrent access | `Semaphore` |
-| High-concurrency map | `ConcurrentHashMap` |
-| Read-heavy list | `CopyOnWriteArrayList` |
-| Async pipeline | `CompletableFuture` |
-| Divide-and-conquer | `ForkJoinPool` |
+| Need                         | Use                                                    |
+|------------------------------|--------------------------------------------------------|
+| Run task in new thread       | `new Thread(task).start()`                             |
+| Return value from thread     | `Callable` + `FutureTask` / `ExecutorService.submit()` |
+| Run many tasks concurrently  | `Executors.newFixedThreadPool(n)`                      |
+| Delayed/periodic task        | `ScheduledExecutorService`                             |
+| Protect shared mutable state | `synchronized`, `ReentrantLock`, or `Atomic*`          |
+| Wait for condition           | `wait()` / `notifyAll()` or `Condition`                |
+| Coordinate N threads         | `CountDownLatch` / `CyclicBarrier`                     |
+| Limit concurrent access      | `Semaphore`                                            |
+| High-concurrency map         | `ConcurrentHashMap`                                    |
+| Read-heavy list              | `CopyOnWriteArrayList`                                 |
+| Async pipeline               | `CompletableFuture`                                    |
+| Divide-and-conquer           | `ForkJoinPool`                                         |
 
 ---
 
